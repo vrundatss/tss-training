@@ -1,0 +1,522 @@
+package com.tss.MiniProject.FoodOrderingSystem.service;
+
+import com.tss.MiniProject.FoodOrderingSystem.controller.AppFacade;
+import com.tss.MiniProject.FoodOrderingSystem.data.DataStore;
+import com.tss.MiniProject.FoodOrderingSystem.exceptions.ResourceNotFoundException;
+import com.tss.MiniProject.FoodOrderingSystem.model.Customer.Customer;
+import com.tss.MiniProject.FoodOrderingSystem.model.DeliveryAgent.DeliveryAgent;
+import com.tss.MiniProject.FoodOrderingSystem.model.Order.Order;
+import com.tss.MiniProject.FoodOrderingSystem.model.Order.OrderStatus;
+import com.tss.MiniProject.FoodOrderingSystem.model.menu.FoodItem;
+import com.tss.MiniProject.FoodOrderingSystem.util.ValidationUtil;
+
+import java.util.List;
+import java.util.Random;
+import java.util.Scanner;
+import java.util.stream.Collectors;
+
+import static com.tss.MiniProject.FoodOrderingSystem.util.ColorUtils.*;
+
+public class OrderService {
+
+    private final DataStore db = DataStore.getInstance();
+    private AppFacade facade;
+
+    public OrderService(AppFacade facade) {
+        this.facade = facade;
+    }
+
+    // ================= VIEW ALL ORDERS =================
+
+    public void viewAllOrders() {
+
+        System.out.println("\n--- ORDER LIST ---");
+        System.out.println("=".repeat(150));
+
+        System.out.printf("| %-6s | %-12s | %-30s | %-12s | %-10s | %-12s | %-12s | %-12s | %-20s |%n",
+                "ID", "CUSTOMER", "ITEMS (Qty)", "AGENT", "TOTAL", "DISCOUNT", "FINAL AMT", "STATUS", "CREATED AT");
+
+        System.out.println("=".repeat(150));
+
+        List<Order> orders = db.getOrders().values().stream().toList();
+
+        if (orders.isEmpty()) {
+            System.out.println(" ".repeat(60) + "No orders found.");
+        } else {
+
+            for (Order o : orders) {
+
+                String itemList = o.getItemIdQty().entrySet().stream()
+                        .map(entry -> {
+
+                            String itemId = entry.getKey();
+                            int qty = entry.getValue();
+
+                            FoodItem item = db.getFoodItems().stream()
+                                    .filter(m -> m.getId().equalsIgnoreCase(itemId))
+                                    .findFirst()
+                                    .orElse(null);
+
+                            String name = (item != null) ? item.getName() : "Unknown";
+
+                            return name + "(" + qty + ")";
+                        })
+                        .collect(Collectors.joining(", "));
+
+                System.out.printf("| %-6s | %-12s | %-30s | %-12s | ₹%-11.2f | ₹%-9.2f | ₹%-11.2f | %-12s | %-20s |%n",
+                        o.getId(),
+                        o.getCustomerId(),
+                        itemList,
+                        (o.getDeliveryAgentId() != null) ? o.getDeliveryAgentId() : "Not Assigned",
+                        o.getTotalAmount(),
+                        o.getDiscount(),
+                        o.getFinalAmount(),
+                        o.getStatus().name(),
+                        o.getCreatedAt().format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
+                );
+            }
+        }
+
+        System.out.println("=".repeat(150));
+    }
+
+    // ================= ASSIGN ORDER =================
+
+    public void assignOrderToAgent(String orderId) throws ResourceNotFoundException {
+
+        Order order = db.getOrders().get(orderId);
+
+        if (order == null) {
+            throw new ResourceNotFoundException("Order #" + orderId + " not found.");
+        }
+
+        if (order.getStatus() != OrderStatus.PENDING) {
+            System.out.println("Only PENDING orders can be assigned. Current status: " + order.getStatus());
+            return;
+        }
+
+        List<DeliveryAgent> availableAgents = db.getAgents()
+                .values()
+                .stream()
+                .filter(DeliveryAgent::isAvailable)
+                .toList();
+
+        if (availableAgents.isEmpty()) {
+            System.out.println("No delivery agents available right now.");
+            return;
+        }
+
+        DeliveryAgent agent = availableAgents.get(new Random().nextInt(availableAgents.size()));
+
+        agent.setAvailable(false);
+
+        order.setDeliveryAgentId(agent.getId());
+//        order.setStatus(OrderStatus.ASSIGNED);
+        order.nextState();
+
+        System.out.println("Order #" + orderId + " assigned to Agent " + agent.getName());
+
+        Customer customer = facade.getCustomerService().getCustomerById(order.getCustomerId());
+
+        facade.getNotificationService().notifyUser(
+                customer,
+                "Your order #" + orderId + " has been assigned to delivery partner " + agent.getName()
+        );
+    }
+
+    // ================= TRACK ORDER =================
+
+    public void handleTrackOrder(Scanner sc, Customer currentCustomer) {
+
+        System.out.print("\n" + CYAN + "Enter Order ID to track: " + RESET);
+
+        String oid = sc.nextLine();
+
+        Order order = facade.getAdminService()
+                .getUserOrderHistory(currentCustomer.getId())
+                .stream()
+                .filter(o -> o.getId().equalsIgnoreCase(oid))
+                .findFirst()
+                .orElse(null);
+
+        if (order == null) {
+            System.out.println("Order not found.");
+            return;
+        }
+
+        System.out.println("\n" + "═".repeat(50));
+        System.out.println(WHITE_BOLD + "ORDER TRACKING: #" + order.getId() + RESET);
+        System.out.println("═".repeat(50));
+
+        String status = order.getStatus().name();
+
+        System.out.println("Current Status : " + getColoredStatus(status));
+
+        System.out.println("Order Date : " + order.getCreatedAt()
+                .format(java.time.format.DateTimeFormatter.ofPattern("dd MMM, hh:mm a")));
+
+        System.out.println("Final Amount : " + GREEN + "₹" + order.getFinalAmount() + RESET);
+
+        System.out.println("\nDELIVERY PARTNER");
+        System.out.println("-".repeat(50));
+
+        if (order.getDeliveryAgentId() != null) {
+
+            DeliveryAgent agent = facade.getAdminService()
+                    .getDeliveryAgentById(order.getDeliveryAgentId());
+
+            if (agent != null) {
+
+                System.out.println(GREEN + "Assigned Delivery Agent" + RESET);
+                System.out.println("Name : " + agent.getName());
+                System.out.println("Contact : " + agent.getPhoneNumber());
+
+            } else {
+                System.out.println(YELLOW + "Agent assigned but details unavailable." + RESET);
+            }
+
+        } else {
+
+            System.out.println(YELLOW + "Searching for delivery partner..." + RESET);
+        }
+
+        System.out.println("═".repeat(50));
+    }
+
+    // ================= CANCEL ORDER =================
+
+    public void handleCancelOrder(Scanner sc, Customer currentCustomer) {
+
+        System.out.print("Enter Order ID to cancel: ");
+
+        String oid = sc.nextLine();
+
+        Order order = facade.getAdminService()
+                .getUserOrderHistory(currentCustomer.getId())
+                .stream()
+                .filter(o -> o.getId().equalsIgnoreCase(oid))
+                .findFirst()
+                .orElse(null);
+
+        if (order == null) {
+            System.out.println(RED + "Order not found." + RESET);
+            return;
+        }
+
+        boolean isPending = order.getStatus() == OrderStatus.PENDING;
+        boolean hasNoAgent = (order.getDeliveryAgentId() == null);
+
+        if (isPending && hasNoAgent) {
+
+            System.out.print("Are you sure you want to cancel Order #" + oid + "? (yes/no): ");
+
+            if (ValidationUtil.getValidBoolean(sc)) {
+
+//                order.setStatus(OrderStatus.CANCELLED);
+                    order.cancelOrder();
+                System.out.println(GREEN + "Order successfully cancelled. Refund initiated." + RESET);
+
+                facade.getNotificationService().notifyUser(
+                        currentCustomer,
+                        "You cancelled order #" + oid + ". Refund initiated."
+                );
+            }
+
+        } else {
+
+            System.out.println(RED + "Cannot cancel Order #" + oid + RESET);
+        }
+    }
+
+    // ================= REMOVE ORDER =================
+
+    public void removeOrder(String orderId) {
+        db.getOrders().remove(orderId);
+    }
+
+    // ================= COLOR STATUS =================
+
+    private String getColoredStatus(String status) {
+
+        switch (status) {
+
+            case "PENDING":
+                return YELLOW + status + RESET;
+
+            case "ASSIGNED":
+                return CYAN + status + RESET;
+
+            case "OUT_FOR_DELIVERY":
+                return BLUE + status + RESET;
+
+            case "DELIVERED":
+                return GREEN + status + RESET;
+
+            case "CANCELLED":
+                return RED + status + RESET;
+
+            default:
+                return WHITE_BOLD + status + RESET;
+        }
+    }
+}
+
+
+
+//package com.tss.MiniProject.FoodOrderingSystem.service;
+//
+//import com.tss.MiniProject.FoodOrderingSystem.controller.AppFacade;
+//import com.tss.MiniProject.FoodOrderingSystem.data.DataStore;
+//import com.tss.MiniProject.FoodOrderingSystem.exceptions.ResourceNotFoundException;
+//import com.tss.MiniProject.FoodOrderingSystem.model.Customer.Customer;
+//import com.tss.MiniProject.FoodOrderingSystem.model.DeliveryAgent.DeliveryAgent;
+//import com.tss.MiniProject.FoodOrderingSystem.model.Order.CancelledStatus;
+//import com.tss.MiniProject.FoodOrderingSystem.model.Order.Order;
+//import com.tss.MiniProject.FoodOrderingSystem.util.ValidationUtil;
+//
+//import java.util.List;
+//import java.util.Random;
+//import java.util.Scanner;
+//import java.util.stream.Collectors;
+//
+//import static com.tss.MiniProject.FoodOrderingSystem.util.ColorUtils.*;
+//
+//
+//public class OrderService {
+//
+//    private final DataStore db = DataStore.getInstance();
+//    AppFacade facade;
+//
+//    public OrderService(AppFacade facade) {
+//        this.facade = facade;
+//    }
+//
+//    public void viewAllOrders() {
+//        System.out.println("\n--- ORDER LIST ---");
+//        System.out.println("=".repeat(150));
+//        System.out.printf("| %-6s | %-12s | %-30s | %-12s | %-10s | %-12s | %-12s | %-12s | %-20s |%n",
+//                "ID", "CUSTOMER", "ITEMS (Qty)", "AGENT", "TOTAL", "DISCOUNT", "FINAL AMT", "STATUS", "CREATED AT");
+//        System.out.println("=".repeat(150));
+//
+//        List<Order> orders = DataStore.getInstance().getOrders();
+//
+//        if (orders.isEmpty()) {
+//            System.out.println(" ".repeat(60) + "No orders found.");
+//        } else {
+//            for (Order o : orders) {
+//
+//                String itemList = o.getItemIdQty().entrySet().stream()
+//                        .map(entry -> {
+//                            String itemId = entry.getKey();
+//                            int qty = entry.getValue();
+//                            var item = db.getMenuItems().stream()
+//                                    .filter(m -> m.getId().equalsIgnoreCase(itemId))
+//                                    .findFirst()
+//                                    .orElse(null);
+//                            return (item != null ? item.getName() : "Unknown") + "(" + qty + ")";
+//                        })
+//                        .collect(Collectors.joining(", "));
+//
+//                System.out.printf("| %-6d | %-12s | %-30s | %-12s | ₹%-11.2f | ₹%-9.2f | ₹%-11.2f | %-12s | %-20s |%n",
+//                        o.getId(),
+//                        o.getCustomerId(),
+//                        itemList,
+//                        (o.getDeliveryAgentId() != null) ? o.getDeliveryAgentId() : "Not Assigned",
+//                        o.getTotalAmount(),
+//                        o.getDiscount(),
+//                        o.getFinalAmount(),
+//                        o.getStatus().name(),
+//                        o.getCreatedAt().format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
+//                );
+//            }
+//        }
+//
+//        System.out.println("=".repeat(150));
+//    }
+//
+//
+//    public void assignOrderToAgent(int orderId) throws ResourceNotFoundException {
+//
+//        Order order = db.getOrders().stream()
+//                .filter(o -> o.getId() == orderId)
+//                .findFirst()
+//                .orElse(null);
+//
+//        if (order == null) {
+//            throw new ResourceNotFoundException("Order #" + orderId + " not found.");
+//        }
+//
+//        // Check if order is in PENDING state
+//        if (!order.getStatus().getName().equalsIgnoreCase("PENDING")) {
+//            System.out.println("Only PENDING orders can be assigned. Current status: " + order.getStatus().getName());
+//            return;
+//        }
+//
+//        // 3. Find an available agent
+//        List<DeliveryAgent> availableAgents = db.getAgents().stream()
+//                .filter(DeliveryAgent::isAvailable)
+//                .toList();
+//
+//        if (availableAgents.isEmpty()) {
+//            System.out.println("No delivery agents available right now.");
+//            return;
+//        }
+//
+//        // pick one agent randomly
+//        DeliveryAgent availableAgent = availableAgents.get(new Random().nextInt(availableAgents.size()));
+//
+//        availableAgent.setAvailable(false); // mark that agent is busy...
+//        order.setDeliveryAgentId(availableAgent.getId());
+//        order.nextState(); // moves PENDING to ASSIGNED
+//
+//        System.out.println("Order #" + orderId + " randomly assigned to Agent " + availableAgent.getName() + " (" + availableAgent.getId() + ")");
+//
+//        facade.getNotificationService().notifyUser(
+//                facade.getCustomerService().getCustomerById(order.getCustomerId()),
+//                "Your order #" + orderId + " has been assigned to delivery partner " + availableAgent.getName() + "."
+//        );
+//
+//        // notify agent about assigned order
+//        var customer = facade.getCustomerService().getCustomerById(order.getCustomerId());
+//        String customerName = (customer != null) ? customer.getUsername() : "Customer";
+//        String address = (order.getAddress() != null) ? order.getAddress() : "N/A";
+//
+//        facade.getNotificationService().notifyUser(
+//                availableAgent,
+//                "New Order Assigned!\n" +
+//                        "Order ID: #" + orderId + "\n" +
+//                        "Customer: " + customerName + "\n" +
+//                        "Amount: ₹" + order.getFinalAmount() + "\n" +
+//                        "Address: " + address
+//        );
+////
+////        facade.getNotificationService().notifyGroup(
+////                db.getAdmins(),
+////                "Order #" + orderId + " assigned to " + availableAgent.getName() + "."
+////        );
+//    }
+//
+//
+//    public void handleTrackOrder(Scanner sc, Customer currentCustomer) {
+//        System.out.print("\n" + CYAN + "Enter Order ID to track: " + RESET);
+//        int oid = ValidationUtil.getValidInt(sc, "Order ID", 1);
+//
+//        // Fetch order
+//        Order order = facade.getAdminService().getUserOrderHistory(currentCustomer.getId())
+//                .stream()
+//                .filter(o -> o.getId() == oid)
+//                .findFirst()
+//                .orElse(null);
+//
+//        if (order == null) {
+//            System.out.println("Order not found." + RESET);
+//            return;
+//        }
+//
+//        System.out.println("\n" + "═".repeat(50));
+//        System.out.println(WHITE_BOLD + "       ORDER TRACKING: #" + order.getId() + RESET);
+//        System.out.println("═".repeat(50));
+//
+//        String status = order.getStatus().getName().toUpperCase();
+//        System.out.println(" Current Status : " + getColoredStatus(status));
+//        System.out.println(" Order Date     : " + order.getCreatedAt()
+//                .format(java.time.format.DateTimeFormatter.ofPattern("dd MMM, hh:mm a")));
+//        System.out.println(" Final Amount   : " + GREEN + "₹" + order.getFinalAmount() + RESET);
+//
+//        System.out.println("\n" + WHITE_BOLD + " DELIVERY PARTNER " + RESET);
+//        System.out.println("-".repeat(50));
+//
+//        if (order.getDeliveryAgentId() != null) {
+//
+//            DeliveryAgent agent = facade.getAdminService().getDeliveryAgentById(order.getDeliveryAgentId());
+//
+//            if (agent != null) {
+//                System.out.println(GREEN + " Assigned Delivery Agent " + RESET);
+//                System.out.println(" Name    : " + agent.getName());
+//                System.out.println(" Contact : " + agent.getPhoneNumber());
+//            } else {
+//                System.out.println(YELLOW + " Agent assigned, but details not available." + RESET);
+//            }
+//
+//        } else {
+//            // if not assigned yet
+//            System.out.println(YELLOW + " Status  : Searching for a nearby delivery partner..." + RESET);
+//            System.out.println(CYAN + " Note    : Your order is confirmed and being prepared!" + RESET);
+//        }
+//
+//        System.out.println("═".repeat(50));
+//    }
+//
+//    public void handleCancelOrder(Scanner sc, Customer currentCustomer) {
+//        System.out.print("Enter Order ID to cancel: ");
+//        int oid = ValidationUtil.getValidInt(sc, "Order ID", 1);
+//
+//        // find the order in the current customer's history
+//        Order order = facade.getAdminService().getUserOrderHistory(currentCustomer.getId())
+//                .stream()
+//                .filter(o -> o.getId() == oid)
+//                .findFirst()
+//                .orElse(null);
+//
+//        if (order == null) {
+//            System.out.println("\u001B[31mOrder not found.\u001B[0m");
+//            return;
+//        }
+//
+//        //two conditions for canceling order ==>
+//        // first  ==> status is pending
+//        // second ==>  agent is not assigned
+//        boolean isPending = order.getStatus().getName().equalsIgnoreCase("PENDING");
+//        boolean hasNoAgent = (order.getDeliveryAgentId() == null);
+//
+//        if (isPending && hasNoAgent) {
+//            System.out.print("Are you sure you want to cancel Order #" + oid + "? (yes/no): ");
+//
+//            if (ValidationUtil.getValidBoolean(sc)) {
+//                // status update
+//                order.setStatus(new CancelledStatus());
+//                System.out.println("\u001B[32mOrder successfully cancelled. Refund initiated.\u001B[0m");
+//
+//                facade.getNotificationService().notifyUser(currentCustomer,
+//                        "You cancelled order #" + oid + ". Refund initiated.");
+//                facade.getNotificationService().notifyAdmins(
+//                        "Customer " + currentCustomer.getUsername() + " cancelled order #" + oid + ".");
+//            }
+//        } else {
+//            System.out.println("\u001B[31mCannot cancel Order #" + oid + ".");
+//            System.out.println("Reason ==> Order is already " + order.getStatus().getName() +
+//                    (hasNoAgent ? "" : " and assigned to an agent.") + "\u001B[0m");
+//        }
+//    }
+//
+//    public void removeOrder(int orderId) {
+//        db.getOrders().removeIf(o -> o.getId() == orderId);
+//    }
+//
+//    private String getColoredStatus(String status) {
+//        status = status.toUpperCase();
+//
+//        switch (status) {
+//            case "PENDING":
+//                return YELLOW + status + RESET;
+//
+//            case "ASSIGNED":
+//                return CYAN + status + RESET;
+//
+//            case "PICKED_UP":
+//                return BLUE + status + RESET;
+//
+//            case "OUT_FOR_DELIVERY":
+//                return BLUE_BOLD + status + RESET;
+//
+//            case "DELIVERED":
+//                return GREEN + status + RESET;
+//
+//            case "CANCELLED":
+//                return RED + status + RESET;
+//
+//            default:
+//                return WHITE_BOLD + status + RESET;
+//        }
+//    }
+//}

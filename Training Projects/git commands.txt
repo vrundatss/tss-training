@@ -1,0 +1,8 @@
+ git init
+ cd src
+cd com/tss/test
+git add MenuDrivenMatrixCalculator.java
+ git commit -m "16 jan matrix calc first commit"
+git remote add origin https://github.com/vrundatss/Matrix-Calculator
+git remote -v
+ git push -u origin master

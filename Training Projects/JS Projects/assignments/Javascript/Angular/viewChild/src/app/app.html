@@ -1,0 +1,44 @@
+
+<app-home></app-home>
+
+<app-search>
+  (searchTextChanged) = "getSearchText($event)"
+</app-search>
+
+<div *ngFor = "let courses of filteredCourses">
+  {{course.name}}  
+</div>
+
+
+<!-- <h1>Element Reference Data</h1> -->
+
+<!-- send html to it's TS -->
+
+<!-- early binding -->
+<!-- 
+<input type="text" #inputRef>
+
+<button type="submit" (click) = getInputData(inputRef)>Click Me</button>
+
+<br>
+<br> -->
+
+<!-- late binding -->
+<!-- <input type="text" #inputSecondRef> -->
+<!-- 
+<button type="submit" (click) = getSecondInputData()>Send</button> -->
+
+<!-- Age Calculation -->
+
+<!-- input => DOB (fetch year) -->
+<!-- 
+<br>
+<br>
+
+<div>
+  Birth date : 
+  <input type="date" #inputSendDOB (change)="ageCalculation()">
+  <br><br>
+  Age : 
+  <input type="text" #inputDisplay>
+</div> -->

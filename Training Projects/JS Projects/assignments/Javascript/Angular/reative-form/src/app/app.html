@@ -1,0 +1,71 @@
+<div>
+  <h1>Reative Form</h1>
+  <form [formGroup]="reativeForm" (ngSubmit)="onSubmit()">
+
+    <div>
+      Name :
+      <input type="text" formControlName="name">
+    </div>
+
+    <div *ngIf="reativeForm.get('name')?.touched && reativeForm.get('name')?.invalid">
+      <span style="color:red;">*Name is Required</span>
+    </div>
+    <br>
+
+    <div>
+      Email :
+      <input type="email" formControlName="email">
+    </div>
+    <div *ngIf="reativeForm.get('email')?.touched && reativeForm.get('email')?.invalid">
+      <span style="color:red;">*Email is Required</span>
+    </div>
+    <br>
+
+    <div>
+      Mobile :
+      <input type="number" formControlName="mobile">
+    </div>
+    <div *ngIf="reativeForm.get('number')?.touched && reativeForm.get('number')?.invalid">
+      <span style="color:red;">*Mobile Number is Required</span>
+    </div>
+    <br>
+
+
+    <div>
+      Country :
+      <select formControlName="country">
+        <option value="">Choose One</option>
+        <option value="India">India</option>
+        <option value="Australia">Australia</option>
+        <option value="USA">USA</option>
+      </select>
+    </div>
+
+    <div *ngIf="reativeForm.get('country')?.touched && reativeForm.get('country')?.invalid">
+      <span style="color:red;">*country is Required</span>
+    </div>
+    <br>
+
+    Gender :
+    <div *ngFor="let gender of genders">
+      <input type="radio" formControlName="gender" value="{{gender}}"> {{gender}}
+    </div>
+    <div *ngIf="reativeForm.get('gender')?.touched && reativeForm.get('gender')?.invalid">
+      <span style="color:red;">*Gender is Required</span>
+    </div>
+
+    <br>
+
+    Hobbies :
+    <div *ngFor="let hobby of hobbies">
+      <input type="checkbox" [value]="hobby" (change)="onHobbyChange($event)"
+        [checked]="selectedHobbies.includes(hobby)" />
+      {{ hobby }}
+    </div>
+
+    <br>
+    <br>
+
+    <div>
+      <button type="submit" [disabled]="reativeForm.invalid">Submit</button>
+    </div>

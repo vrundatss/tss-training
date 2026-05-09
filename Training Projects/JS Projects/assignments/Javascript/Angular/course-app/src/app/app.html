@@ -1,0 +1,16 @@
+
+<h1>Parent Component</h1>
+
+
+<app-filter 
+[All] = "getAllCourses()"
+[Paid] ="getPaidCourses()"
+[Free] = "getFreeCourses()"
+(filterChange) = "onFilterChange($event)"> </app-filter>
+
+<!-- {{filteredCourses}} -->
+
+
+<div *ngFor="let course of filteredCourses">
+  <h2>{{ course.name }}</h2>
+</div>

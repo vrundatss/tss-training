@@ -1,0 +1,8 @@
+<h2>To-Do App</h2>
+
+<app-add-todo (todoAdded)="addTodo($event)"></app-add-todo>
+
+<app-todo-list 
+  [todos]="todos" 
+  (delete)="deleteTodo($event)">
+</app-todo-list>

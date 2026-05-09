@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <title>Todo App</title>
+    <style>
+        body { text-align: center; font-family: Arial; }
+        input { width: 300px; padding: 5px; }
+        button { margin-left: 5px; }
+
+        .box {
+            border: 2px solid green;
+            margin: 20px auto;
+            padding: 10px;
+            width: 400px;
+        }
+
+        .task {
+            display: flex;
+            justify-content: space-between;
+            border: 1px solid lightgreen;
+            padding: 5px;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+<h1>ToDo App</h1>
+
+<input type="text" id="taskInput">
+<button onclick="addTask()">Add Task</button>
+
+<h2>Total Task</h2>
+<div id="totalTasks" class="box"></div>
+
+<h2>Completed Task</h2>
+<div id="completedTasks" class="box"></div>
+
+</body>
+</html>

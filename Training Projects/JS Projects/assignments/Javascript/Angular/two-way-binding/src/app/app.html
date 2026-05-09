@@ -1,0 +1,52 @@
+<h1>Decorator Demo</h1>
+
+<app-child
+(sendNameEvent) = "receiveData($event)" [name] = "name"></app-child>
+
+{{playerName}}
+
+<h1>Two-way binding</h1>
+
+<div>
+  <input type="text" (blur) = "twoWayFunction()" [(ngModel)] = "data">
+</div>
+
+<div>
+  {{data}}
+</div>
+
+<br><br>
+<h1>Directives Demo</h1>
+
+<!-- <div>
+  <h3 *ngIf = "isTrue != ''; else  elseBlock">ngIf Demo</h3>
+</div>
+
+<ng-template #elseBlock>
+  <h3>NgElse demo</h3>
+</ng-template> -->
+
+
+<div *ngFor = "let no of players">
+  <!-- <div [ngStyle] ="{backgroundColor : no%2==0 ? 'blue' : 'red' }">
+      {{no}}
+  </div> -->
+
+    <div [ngClass] ="{'evenNumber' : no%2 ==0 , 'oddNumber' : no%2 !=0}">
+      {{no}}
+  </div>
+</div>
+
+
+<!-- template reference -->
+<app-home #ref></app-home>
+{{ref.name}} 
+
+
+
+
+
+
+
+
+

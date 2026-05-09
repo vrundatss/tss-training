@@ -1,0 +1,5 @@
+.hovered {
+  background-color: rgb(203, 112, 226);
+  border: 2px solid black;
+  transition: 0.5s;
+}

@@ -1,0 +1,73 @@
+<div>
+  <h1>Reative Form</h1>
+  <form [formGroup]="reactiveForm" (ngSubmit)="onSubmit()">
+
+    <div>
+      Name :
+      <input type="text" formControlName="holderName">
+    </div>
+
+    <div *ngIf="reactiveForm.get('holderName')?.touched && reactiveForm.get('holderName')?.invalid">
+      <span style="color:red;">*Name is Required</span>
+    </div>
+
+    <div>
+      Balance :
+      <input type="number" formControlName="balance">
+    </div>
+
+    <div *ngIf="reactiveForm.get('balance')?.touched && reactiveForm.get('balance')?.invalid">
+      <span style="color:red;">*Balance is Required</span>
+    </div>
+    <br>
+
+    <div>
+      Email :
+      <input type="email" formControlName="email">
+    </div>
+    <div *ngIf="reactiveForm.get('email')?.touched && reactiveForm.get('email')?.invalid">
+      <span style="color:red;">*Email is Required</span>
+    </div>
+    <br>
+
+    <div>
+      Mobile :
+      <input type="number" formControlName="mobileNo">
+    </div>
+
+    <div *ngIf="reactiveForm.get('mobileNo')?.touched && reactiveForm.get('mobileNo')?.invalid">
+      <span style="color:red;">*Mobile Number is Required</span>
+    </div>
+
+    <br>
+
+    <div>
+      <button type="submit">Submit</button>
+    </div>
+
+  </form>
+
+  <hr>
+
+<h2>Account List</h2>
+
+<table border="1" *ngIf="accounts.length > 0">
+  <tr>
+    <!-- <th>Account No</th> -->
+    <th>Name</th>
+    <th>Balance</th>
+    <th>Email</th>
+    <th>Mobile</th>
+  </tr>
+
+  <tr *ngFor="let acc of accounts">
+    <!-- <td>{{ acc.accountNumber }}</td> -->
+    <td>{{ acc.holderName }}</td>
+    <td>{{ acc.balance }}</td>
+    <td>{{ acc.email }}</td>
+    <td>{{ acc.mobileNo }}</td>
+  </tr>
+</table>
+
+<p *ngIf="accounts.length === 0">No accounts found</p>
+  </div>

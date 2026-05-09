@@ -1,0 +1,66 @@
+<div>
+  <h1>Template Form</h1>
+
+  <form #formRef="ngForm" (ngSubmit)="sendData(formRef)">
+    
+    <div>
+      Name : 
+      <input type="text" name="name" ngModel required>
+    </div>
+    <br>
+
+    <div>
+      Email : 
+      <input type="email" name="email" ngModel> 
+    </div>
+    <br>
+
+    <div>
+      Mobile : 
+      <input type="number" name="mobile" ngModel>
+    </div>
+    <br>
+    <br>
+
+    <div>
+      Country  : 
+      <select name="country" ngModel>
+        <option value="">Choose One</option>
+        <option value="India">India</option>
+        <option value="Australia">Australia</option>
+        <option value="USA">USA</option>
+      </select>
+    </div>
+
+    <br>
+
+    Gender :
+    <div *ngFor = "let gender of genders">
+        <input type="radio" name = "gender" value = "{{gender}}" ngModel > {{gender}}
+    </div>
+   <br>
+
+    Hobbies :
+    <div *ngFor = "let hobby of hobbies">
+        <input type="checkbox"  [value] = "hobby"  (change) = "onHobbyChange($event)" [checked] = "selectedHobbies.includes(hobby)" > {{hobby}}
+    </div>
+
+    <br><br>
+
+    <div>
+      <button type="submit">Submit</button>
+    </div>
+
+  </form>
+
+  <br><br>
+
+  <div>
+    <h2>Student List</h2>
+    <ul>
+      <li *ngFor = "let s of students">
+          {{s.name}} - {{s.email}} - {{s.mobile}}  - {{s.country}} - {{s.gender}} - {{s.hobbies.join(', ')}}
+      </li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,20 @@
+<div>
+    <h2>Welcome to Home Component</h2>
+
+    <!-- element refernce -->
+
+    Enter Name : 
+    <input type="text" #inputRef>
+
+    <button (click)= "sendInputData(inputRef)">Click Me</button>
+
+    <br><br>
+
+    <input type="text" #inputVCRef>
+
+    <button (click)= "sendInputViewChildData()">Click Me</button>
+
+    <p>{{name}}</p>
+    
+    <h3>Byee!</h3>
+</div>

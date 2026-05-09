@@ -1,0 +1,18 @@
+employee => eid, ename , salary , did 
+department => did , dname , city
+
+salary > 30000 
+eid , ename , dname and city
+
+
+select eid , ename , dname  , city  , salary from employee  left join department on employee.did = department.did where salary > 30000;
+
+select * from employee join department on employee.did = department.did where city in('Rajkot' , 'Baroda');
+
+select * from employee join department on employee.did = department.did where city like '__J%';
+
+alter employee add new_salary 
+
+
+
+

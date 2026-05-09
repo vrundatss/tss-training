@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$/Capstone-Project/onboardguard-backend" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/MicroService" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/Spring Projects/credit-bureau-project" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/Spring Projects/loan-flow" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/spring-security-app" vcs="Git" />
+  </component>
+</project>

@@ -1,0 +1,11 @@
+2026-04-19T02:26:39.206+05:30  WARN 8028 --- [banking-jpa-app] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=18m39s754ms477µs200ns).
+2026-04-19T07:13:29.436+05:30  WARN 8028 --- [banking-jpa-app] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=4h46m52s857ms836µs).
+2026-04-19T08:45:16.766+05:30  WARN 8028 --- [banking-jpa-app] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=31m11s338ms245µs600ns).
+2026-04-19T14:11:59.067+05:30  WARN 8028 --- [banking-jpa-app] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=44m35s519ms430µs400ns).
+2026-04-19T15:01:57.664+05:30  WARN 8028 --- [banking-jpa-app] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=3m56s481ms75µs500ns).
+2026-04-19T15:22:42.865+05:30  WARN 8028 --- [banking-jpa-app] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=20m45s617ms449µs400ns).
+2026-04-19T16:54:05.628+05:30  INFO 8028 --- [banking-jpa-app] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-04-19T16:54:05.881+05:30  INFO 8028 --- [banking-jpa-app] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-04-19T16:54:06.030+05:30  INFO 8028 --- [banking-jpa-app] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-04-19T16:54:06.214+05:30  INFO 8028 --- [banking-jpa-app] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-04-19T16:54:06.272+05:30  INFO 8028 --- [banking-jpa-app] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

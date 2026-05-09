@@ -1,0 +1,17 @@
+<h1>Filter Component</h1>
+
+<div>
+    <label>
+        <input type="radio" name="filter" value="All" [(ngModel)]="filterValue" (change)="filterContentChanged()"> All Courses ({{all}})
+    </label>
+    <label>
+        <input type="radio" name="filter" value="Free" [(ngModel)]="filterValue" (change)="filterContentChanged()"> Free Courses ({{free}})
+    </label>
+    <label>
+        <input type="radio" name="filter" value="Paid" [(ngModel)]="filterValue" (change)="filterContentChanged()"> Paid Courses ({{paid}})
+    </label>
+</div>
+
+<p>filter works!</p>
+
+

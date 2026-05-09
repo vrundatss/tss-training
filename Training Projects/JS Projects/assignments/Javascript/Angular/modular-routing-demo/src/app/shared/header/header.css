@@ -1,0 +1,12 @@
+.container{
+    width: 100%;
+    text-align:center;
+    background-color: gray;
+    height: 50%;
+}
+
+.navbar{
+    display: flex;
+    list-style : none;
+    gap: 40%;
+}

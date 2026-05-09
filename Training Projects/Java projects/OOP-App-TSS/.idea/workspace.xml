@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="bf1f3103-6d75-4f8c-9644-cd00e3b13bcb" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/AbstractAssign/exceptionPractice/Account.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/AbstractAssign/exceptionPractice/AccountMain.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/AbstractAssign/exceptionPractice/AccountType.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/AbstractAssign/exceptionPractice/CurrentAccount.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/AbstractAssign/exceptionPractice/SavingsAccount.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/AbstractAssign/exceptionPractice/Transaction.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/AbstractAssign/exceptionPractice/TrasactionType.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/AbstractAssign/exceptionPractice/Voter.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/AbstractAssign/exceptionPractice/VoterTest.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/AccountCollectionAssign/Account.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/AccountCollectionAssign/AccountMain.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/AccountCollectionAssign/AccountType.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/AccountCollectionAssign/CurrentAccount.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/AccountCollectionAssign/SavingsAccount.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/AccountCollectionAssign/Transaction.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/AccountCollectionAssign/TrasactionType.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/AccountCollectionAssign/UtilityAccountMethods.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/AccountCollectionAssign/accountData.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/AccountStreamAssign/Account.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/AccountStreamAssign/StreamMain.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/ExceptionAssign/Account.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/ExceptionAssign/AccountMain.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/ExceptionAssign/CurrentAccount.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/ExceptionAssign/SavingsAccount.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/ExceptionAssign/UtilityAccountMethods.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/ExceptionAssign/Voter.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/ExceptionAssign/VoterTest.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/ExceptionAssign/exceptions/AgeNotValidException.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/ExceptionAssign/exceptions/MinimumBalanceException.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/ExceptionAssign/exceptions/NegativeAmountException.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/ExceptionHandlingAssign/Account.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/ExceptionHandlingAssign/AccountMain.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/ExceptionHandlingAssign/CurrentAccount.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/ExceptionHandlingAssign/SavingsAccount.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/ExceptionHandlingAssign/Voter.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/ExceptionHandlingAssign/VoterTest.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/ExceptionHandlingAssign/exceptions/AgeNotValidException.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/ExceptionHandlingAssign/exceptions/MinimumBalanceException.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/ExceptionHandlingAssign/exceptions/NegativeAmountException.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/ExecutorTest/CallableDemo.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/ExecutorTest/ExecutorDemo.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/FunctionalInterfaceAssign.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/InheritancePractice/A.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/InheritancePractice/Circle.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/InheritancePractice/InheritanceDemo.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/InheritancePractice/Rectangle.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/InheritancePractice/Shape.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/InheritancePractice/ShapeTest.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/InheritancePractice/Triangle.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/InsurancePolicySystemInheritanceAssign/main/InsurancePolicySystemMain.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/InsurancePolicySystemInheritanceAssign/model/HealthInsurancePolicy.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/InsurancePolicySystemInheritanceAssign/model/InsurancePolicy.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/InsurancePolicySystemInheritanceAssign/model/LifeInsurancePolicy.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/InsurancePolicySystemInheritanceAssign/model/VehicleInsurancePolicy.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/InterfacePractice/A.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/InterfacePractice/B.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/InterfacePractice/C.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/InterfacePractice/InterfaceDemo.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/LibraryCollectionAssign/BookCategory.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/LibraryCollectionAssign/LibraryManagementSystem.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/LibraryCollectionAssign/UtilityMethods/Utils.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/LibraryCollectionAssign/exception/BookAlreadyBorrowedException.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/LibraryCollectionAssign/exception/DuplicateEmailException.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/LibraryCollectionAssign/exception/InvalidBookException.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/LibraryCollectionAssign/exception/InvalidEmailException.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/LibraryCollectionAssign/exception/InvalidMemberException.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/LibraryCollectionAssign/model/Book.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/LibraryCollectionAssign/model/Member.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/LibraryCollectionAssign/service/Library.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/MethodReferenceAssign/Student.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/MethodReferenceAssign/StudentTest.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/MovieManagementFileHandlingAssign/CapacityFullException.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/MovieManagementFileHandlingAssign/Movie.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/MovieManagementFileHandlingAssign/MovieApp.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/MovieManagementFileHandlingAssign/MovieController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/MovieManagementFileHandlingAssign/MovieData/data.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/MovieManagementFileHandlingAssign/MovieManager.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/MovieManagementFileHandlingAssign/NoSuchMovieFoundException.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/MultiThreadingPractice/CallMe.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/MultiThreadingPractice/Caller.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/MultiThreadingPractice/Counter.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/MultiThreadingPractice/MyThread.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/MultiThreadingPractice/ProducerConsumer/Consumer.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/MultiThreadingPractice/ProducerConsumer/Producer.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/MultiThreadingPractice/ProducerConsumer/ProducerConsumerMain.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/MultiThreadingPractice/ProducerConsumer/Q.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/MultiThreadingPractice/Sync.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/MultiThreadingPractice/Test.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/MultiThreadingPractice/Thread1.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/MultiThreadingPractice/Thread2.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/OrderStreamAssign/Order.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/OrderStreamAssign/OrderStreamMain.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/PaymentFunctionalInterfaceAssign/Payment.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/PaymentFunctionalInterfaceAssign/PaymentApp.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/PaymentFunctionalInterfaceAssign/PaymentType.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/README.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/StreamsPractice/StreamAssign.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/StreamsPractice/StreamsTest.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/StringPractice/PalindromeString.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/StringPractice/ReverseWords.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/StringPractice/StringEncoderDecoder.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/StringPractice/StringMethod.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/Task-1-Output-Screenshots/main-start.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/Task-1-Output-Screenshots/sc3.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/Task-1-Output-Screenshots/sc4.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/Task-1-Output-Screenshots/sc5.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/Task-1-Output-Screenshots/sc6.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/Task-1-Output-Screenshots/sc7.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/Task-1-Output-Screenshots/sc8.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/Task-1-Output-Screenshots/ss2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/VehicleSystemInterfaceAssign/BaseVehicleClass.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/VehicleSystemInterfaceAssign/Bike.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/VehicleSystemInterfaceAssign/Car.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/VehicleSystemInterfaceAssign/EVBike.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/VehicleSystemInterfaceAssign/EVCar.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/VehicleSystemInterfaceAssign/ElectricVehicle.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/VehicleSystemInterfaceAssign/NonElectricVehicle.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/VehicleSystemInterfaceAssign/Truck.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/VehicleSystemInterfaceAssign/Vehicle.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/VehicleSystemInterfaceAssign/VehicleManagementSystemMain.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/assignments/SmartCity.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/comparatorPractice/Student.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/comparatorPractice/StudentTest.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/fileHandling/ReadFileOrDir.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/fileHandling/folder/Hello.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/fileHandling/folder/Hello2.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/fileHandling/folder/innerFolder/InnerHello.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/model/Account.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/model/AccountManagement.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/model/AccountType.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/model/Box.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/model/Student.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/model/StudentProfileApp.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/model/StudentsManagementSystem.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/practice/BankAccount.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/practice/BankAccountMain.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/practice/CurrentAccount.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/practice/ReflectionExample.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/practice/SavingsAccount.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/practice/Singleton.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/practice/SingletonMain.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/test/Addition.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/test/CalculatorApp/Addition.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/test/Demo.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/test/DempImpl.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/test/IDemo.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/test/ParkingLot.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/test/ParkingSlot.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/test/ParkingSystem.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/test/Person.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/test/SlotStatus.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/test/Test.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/out/production/OOP-App-TSS/com/tss/test/Vehicle.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/com/tss" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Interface" />
+        <option value="Enum" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2
+}</component>
+  <component name="ProjectId" id="38cm2p6zndUQ9Jl4TAaijsG1e7L" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.AccountMain.executor": "Run",
+    "Application.AccountManagement.executor": "Run",
+    "Application.CallableDemo.executor": "Run",
+    "Application.Demo.executor": "Run",
+    "Application.ExecutorDemo.executor": "Run",
+    "Application.FunctionalInterfaceAssign.executor": "Run",
+    "Application.InheritanceDemo (1).executor": "Run",
+    "Application.InheritanceDemo (2).executor": "Run",
+    "Application.InheritanceDemo (3).executor": "Run",
+    "Application.InheritanceDemo (4).executor": "Run",
+    "Application.InheritanceDemo (5).executor": "Run",
+    "Application.InheritanceDemo.executor": "Run",
+    "Application.InsurancePolicySystemMain.executor": "Run",
+    "Application.LibraryManagementSystem.executor": "Run",
+    "Application.MovieApp.executor": "Run",
+    "Application.OrderStreamMain.executor": "Run",
+    "Application.PalindromeString.executor": "Debug",
+    "Application.ParkingSystem.executor": "Run",
+    "Application.PaymentApp.executor": "Run",
+    "Application.ProducerConsumerMain.executor": "Run",
+    "Application.ProductStreamMain.executor": "Run",
+    "Application.ReadFileOrDir.executor": "Run",
+    "Application.ReflectionExample.executor": "Run",
+    "Application.ReverseWords.executor": "Run",
+    "Application.ShapeTest.executor": "Run",
+    "Application.SingletonMain.executor": "Run",
+    "Application.StreamAssign.executor": "Run",
+    "Application.StreamMain.executor": "Run",
+    "Application.StreamsTest.executor": "Run",
+    "Application.StringEncoderDecoder.executor": "Run",
+    "Application.StringMethod.executor": "Run",
+    "Application.StudentCourseManagement.executor": "Debug",
+    "Application.StudentTest.executor": "Run",
+    "Application.Sync.executor": "Run",
+    "Application.Synch.executor": "Run",
+    "Application.Test.executor": "Run",
+    "Application.VehicleManagementSystemMain.executor": "Run",
+    "Application.VoterTest.executor": "Run",
+    "Application.com.tss.AbstractAssign.exceptionPractice.AccountMain.executor": "Run",
+    "Application.com.tss.AccountCollectionAssign.AccountMain.executor": "Run",
+    "Application.com.tss.ExceptionHandlingAssign.AccountMain.executor": "Run",
+    "Application.com.tss.MethodReferenceAssign.StudentTest.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "create.test.in.the.same.root": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/vrunda.chavada/Training Projects/Java projects/JUnit-App",
+    "onboarding.tips.debug.path": "C:/Users/vrunda.chavada/Training Projects/Java projects/OOP-App-TSS/src/Main.java",
+    "settings.editor.selected.configurable": "preferences.editor"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CreateClassDialog.RecentsKey">
+      <recent name="com.tss.AccountSystemInheritanceAssign.model" />
+      <recent name="com.tss.test" />
+    </key>
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\vrunda.chavada\Training Projects\Java projects\OOP-App-TSS\src\com\tss\collectionAssign" />
+      <recent name="C:\Users\vrunda.chavada\Training Projects\Java projects\OOP-App-TSS\src\com\tss\AbstractAssign" />
+      <recent name="C:\Users\vrunda.chavada\Training Projects\Java projects\OOP-App-TSS\src" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\vrunda.chavada\Training Projects\Java projects\OOP-App-TSS\src\com\tss\fileHandling\folder" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="com.tss.AbstractAssign.exceptionPractice" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Application.MovieApp">
+    <configuration name="LibraryManagementSystem" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.tss.LibraryCollectionAssign.LibraryManagementSystem" />
+      <module name="OOP-App-TSS" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.tss.LibraryCollectionAssign.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="MovieApp" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.tss.MovieManagementFileHandlingAssign.MovieApp" />
+      <module name="OOP-App-TSS" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.tss.MovieManagementFileHandlingAssign.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="OrderStreamMain" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.tss.OrderStreamAssign.OrderStreamMain" />
+      <module name="OOP-App-TSS" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.tss.OrderStreamAssign.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ProductStreamMain" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.tss.ProductStreamAssign.ProductStreamMain" />
+      <module name="OOP-App-TSS" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.tss.OrderStreamAssign.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="StreamMain" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.tss.AccountStreamAssign.StreamMain" />
+      <module name="OOP-App-TSS" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.tss.AccountStreamAssign.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.MovieApp" />
+        <item itemvalue="Application.LibraryManagementSystem" />
+        <item itemvalue="Application.OrderStreamMain" />
+        <item itemvalue="Application.ProductStreamMain" />
+        <item itemvalue="Application.StreamMain" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="bf1f3103-6d75-4f8c-9644-cd00e3b13bcb" name="Changes" comment="" />
+      <created>1769107030935</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1769107030935</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/src/com/tss/StringPractice/PalindromeString.java</url>
+          <line>24</line>
+          <properties class="com.tss.StringPractice.PalindromeString" method="reverseString">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-method">
+          <url>file://$PROJECT_DIR$/src/com/tss/StringPractice/PalindromeString.java</url>
+          <line>6</line>
+          <properties class="com.tss.StringPractice.PalindromeString" method="main">
+            <option name="EMULATED" value="true" />
+            <option name="WATCH_EXIT" value="false" />
+          </properties>
+          <option name="timeStamp" value="8" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/com/tss/StringPractice/PalindromeString.java</url>
+          <line>14</line>
+          <option name="timeStamp" value="4" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/com/tss/StringPractice/PalindromeString.java</url>
+          <line>28</line>
+          <option name="timeStamp" value="5" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/com/tss/StringPractice/PalindromeString.java</url>
+          <line>11</line>
+          <option name="timeStamp" value="6" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/OOP_App_TSS$LibraryManagementSystem.ic" NAME="LibraryManagementSystem Coverage Results" MODIFIED="1770610162536" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true">
+      <FILTER>com.tss.LibraryCollectionAssign.*</FILTER>
+    </SUITE>
+  </component>
+</project>

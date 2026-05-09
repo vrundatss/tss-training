@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/OOP-App" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/OOP-App-TSS/src/com/tss" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/OOP-App/src/com/tss/assign" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/swabhav-techlabs-training" vcs="Git" />
+  </component>
+</project>

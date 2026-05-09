@@ -1,0 +1,30 @@
+1️⃣ Display customer first name, last name and city.
+(Tables: customer, address, city)
+2️⃣ Show film title and category name ordered by category.
+(Tables: film, film_category, category)
+3️⃣ Display customer name and payment amount where amount between 5 and 10 ordered by amount descending.
+ 
+6️⃣ Show films where rating IN ('PG','R') with category name ordered by rating.
+ 
+7️⃣ Display customer name and total number of rentals (use GROUP BY).
+ 
+8️⃣ Show category name and total number of films in each category ordered by total descending.
+ 
+('PG','R') ordered by rating.
+Show distinct payment amounts where amount between 2 and 8 AND staff_id IN (1,2) ordered descending.
+Display distinct film lengths where length between 80 and 120 AND rating IN ('PG-13','R') ordered by length.
+Show distinct customer_ids where customer_id between 50 and 150 AND store_id IN (1,2).
+Display distinct districts where city_id between 1 and 100 ordered alphabetically.
+ 
+Show distinct customer_ids from payment where amount IN (5,7,9).
+Display distinct film lengths where rating IN ('PG','G').
+Show distinct districts where city_id IN (1,2,3,4)
+ 
+Display films where length between 60 and 80 OR rating = 'PG' ordered by length.
+Show payments where amount between 2 and 4 OR customer_id = 10 ordered by amount descending.
+Display rentals between two dates OR staff_id = 1 ordered by rental_date.
+Show films where replacement_cost between 15 and 20 OR rental_rate = 0.99.
+Display actors whose last_name between 'A' and 'F' OR first_name IN ('JOHN','MIKE').
+ 
+Left Anti join and Right Anti Join
+ 

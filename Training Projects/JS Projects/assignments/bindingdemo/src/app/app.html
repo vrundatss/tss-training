@@ -1,0 +1,59 @@
+<!-- interpolation -->
+
+<!-- one-way binding -->
+
+<h1>{{companyName}}</h1>
+<h2> Hello {{name}}!!!</h2>
+
+
+<img [src]="img" alt="mermaid-diagram" [width]="width" height="200">
+
+<!-- property-binding -->
+
+<div [hidden] = "hidden">
+  <h2>Swabhav Techlabs</h2>
+</div>
+
+<div>
+  <input type="text"  (input)  = "changeData($event)">
+
+</div>
+
+  {{str}}
+
+
+<div *ngIf = "str != ''; else elseBlock">
+  <h3>Vrunda</h3>
+</div>
+
+<ng-template #elseBlock>
+  <h3>Tulsi</h3>
+</ng-template>
+
+
+<div *ngFor = "let ele of [1 , 2, 3, 4, 5]">
+
+  <div *ngIf = "ele%2 == 0; else oddBlock">  {{ele}} </div>
+
+  
+<ng-template #oddBlock>
+  {{ele}} odd element
+</ng-template>
+</div>
+
+
+<!-- behavioral -->
+<!-- ngStyle & ngClass -->
+
+
+<div [ngClass]="{textColor : str!=''}">
+  <p>I am a Software Developer</p>
+</div>
+
+
+<div [ngStyle]="{backgroundColor : str!='' ? 'green' : 'yellow'}">
+  <p>I am a Associate Software Developer</p>
+</div>
+
+
+
